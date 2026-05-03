@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>King Phisher — Documenetation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+<!-- Font Awesome 6 (Free) for real icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+:root {
+  --bg-deep: #050714;
+  --bg-surface: #080d1f;
+  --bg-card: #0d1530;
+  --bg-card2: #111a3a;
+  --blue-vivid: #1a8cff;
+  --blue-light: #4db8ff;
+  --blue-glow: #0066cc;
+  --purple-core: #8b2be2;
+  --purple-light: #b060ff;
+  --purple-glow: #6600cc;
+  --yellow-accent: #f0c040;
+  --yellow-glow: #ffd700;
+  --yellow-dim: #c9a020;
+  --text-primary: #e8f0ff;
+  --text-secondary: #8899cc;
+  --text-muted: #445580;
+  --border-blue: rgba(26,140,255,0.25);
+  --border-purple: rgba(139,43,226,0.25);
+  --glow-blue: 0 0 20px rgba(26,140,255,0.4);
+  --glow-purple: 0 0 20px rgba(139,43,226,0.4);
+  --glow-yellow: 0 0 20px rgba(240,192,64,0.4);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Rajdhani', sans-serif;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ─── BACKGROUND ─── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(26,140,255,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 80%, rgba(139,43,226,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 50% 50%, rgba(240,192,64,0.03) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.grid-bg {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(26,140,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26,140,255,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(5,7,20,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-blue);
+  padding: 0 40px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.nav-logo {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--blue-vivid), var(--purple-core));
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Orbitron', monospace;
+  font-size: 16px;
+  font-weight: 900;
+  color: #fff;
+  box-shadow: var(--glow-blue);
+}
+
+.nav-title {
+  font-family: 'Orbitron', monospace;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 2px;
+}
+
+.nav-title span { color: var(--yellow-accent); }
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-decoration: none;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--blue-light); }
+
+.nav-social {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.nav-social a {
+  width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 6px;
+  transition: transform 0.2s, filter 0.2s;
+  opacity: 0.8;
+  color: var(--text-secondary);
+  font-size: 18px;
+}
+.nav-social a:hover { transform: translateY(-2px); opacity: 1; color: var(--blue-light); }
+
+/* ─── HERO ─── */
+.hero {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 100px 40px 60px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(240,192,64,0.1);
+  border: 1px solid rgba(240,192,64,0.3);
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  color: var(--yellow-accent);
+  letter-spacing: 2px;
+  margin-bottom: 30px;
+  animation: pulse-badge 3s ease-in-out infinite;
+}
+
+@keyframes pulse-badge {
+  0%, 100% { box-shadow: 0 0 10px rgba(240,192,64,0.2); }
+  50% { box-shadow: 0 0 25px rgba(240,192,64,0.5); }
+}
+
+.hero-badge::before {
+  content: '';
+  width: 8px; height: 8px;
+  background: var(--yellow-accent);
+  border-radius: 50%;
+  animation: blink 1.2s ease-in-out infinite;
+}
+
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+.hero-title {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(48px, 8vw, 96px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -2px;
+  margin-bottom: 16px;
+}
+
+.hero-title .line1 {
+  display: block;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(26,140,255,0.4);
+  animation: flicker 8s ease-in-out infinite;
+}
+
+@keyframes flicker {
+  0%,95%,100% { -webkit-text-stroke: 1px rgba(26,140,255,0.4); }
+  96% { -webkit-text-stroke: 1px rgba(26,140,255,0.1); }
+  97% { -webkit-text-stroke: 1px rgba(26,140,255,0.4); }
+  98% { -webkit-text-stroke: 1px rgba(26,140,255,0.1); }
+}
+
+.hero-title .line2 {
+  display: block;
+  background: linear-gradient(90deg, var(--blue-vivid), var(--purple-light), var(--yellow-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 30px rgba(26,140,255,0.5));
+}
+
+.hero-sub {
+  font-size: 22px;
+  font-weight: 300;
+  color: var(--text-secondary);
+  max-width: 700px;
+  margin: 0 auto 16px;
+  letter-spacing: 1px;
+}
+
+.hero-version {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: 3px;
+  margin-bottom: 50px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 70px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  border-radius: 6px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: all 0.25s;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--blue-vivid), var(--purple-core));
+  color: #fff;
+  box-shadow: 0 4px 24px rgba(26,140,255,0.3), 0 2px 8px rgba(139,43,226,0.3);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(26,140,255,0.5), 0 4px 16px rgba(139,43,226,0.4);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--blue-light);
+  border: 1px solid var(--border-blue);
+}
+.btn-outline:hover {
+  background: rgba(26,140,255,0.1);
+  border-color: var(--blue-vivid);
+  transform: translateY(-2px);
+}
+
+.btn-yellow {
+  background: transparent;
+  color: var(--yellow-accent);
+  border: 1px solid rgba(240,192,64,0.3);
+}
+.btn-yellow:hover {
+  background: rgba(240,192,64,0.1);
+  border-color: var(--yellow-accent);
+  box-shadow: var(--glow-yellow);
+  transform: translateY(-2px);
+}
+
+/* ─── CHANNEL CARDS (HERO) ─── */
+.channel-strip {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.channel-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-blue);
+  border-radius: 10px;
+  padding: 12px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 1px;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.channel-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--card-accent, var(--blue-vivid));
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+.channel-card:hover::before { transform: scaleX(1); }
+.channel-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--card-accent, var(--blue-vivid));
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+
+/* ─── SECTIONS ─── */
+section { position: relative; z-index: 1; }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--blue-vivid);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.section-title {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1.2;
+}
+
+.section-title .accent { color: var(--yellow-accent); }
+.section-title .blue { color: var(--blue-light); }
+.section-title .purple { color: var(--purple-light); }
+
+.section-desc {
+  margin-top: 16px;
+  font-size: 18px;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ─── OVERVIEW ─── */
+.overview { padding: 100px 0; }
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.overview-text h3 {
+  font-family: 'Orbitron', monospace;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--blue-light);
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+
+.overview-text p {
+  font-size: 17px;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+  line-height: 1.7;
+}
+
+.overview-text p strong { color: var(--text-primary); }
+
+.feature-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.feature-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  color: var(--text-secondary);
+}
+
+.feature-list li::before {
+  content: '▸';
+  color: var(--yellow-accent);
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.terminal-box {
+  background: #030810;
+  border: 1px solid var(--border-blue);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--glow-blue), inset 0 0 40px rgba(0,0,0,0.5);
+}
+
+.terminal-header {
+  background: var(--bg-card2);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--border-blue);
+}
+
+.term-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+}
+.term-dot.red { background: #ff5f57; }
+.term-dot.yellow { background: #febc2e; }
+.term-dot.green { background: #28c840; }
+
+.term-title {
+  flex: 1;
+  text-align: center;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.terminal-body {
+  padding: 24px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  line-height: 2;
+  color: #7dffb3;
+}
+
+.term-line { display: flex; align-items: flex-start; gap: 8px; }
+.term-prompt { color: var(--blue-vivid); flex-shrink: 0; }
+.term-cmd { color: #e8f0ff; }
+.term-output { color: #7dffb3; padding-left: 16px; font-size: 12px; }
+
+/* Commands / Installation etc */
+.commands { padding: 100px 0; background: rgba(8,13,31,0.6); border-top: 1px solid var(--border-blue); border-bottom: 1px solid var(--border-blue); }
+.cmd-panel { display: none; }
+.cmd-panel.active { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; }
+.cmd-card { background: var(--bg-card); border: 1px solid var(--border-blue); border-radius: 10px; padding: 24px; transition: all 0.3s; }
+.cmd-name { font-family: 'Share Tech Mono', monospace; font-size: 15px; color: var(--yellow-accent); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+.cmd-syntax { background: #030810; border: 1px solid var(--border-blue); border-radius: 6px; padding: 10px 14px; font-family: 'Share Tech Mono', monospace; font-size: 12px; color: #7dffb3; overflow-x: auto; }
+.channel-tabs { display: flex; gap: 4px; justify-content: center; margin-bottom: 50px; background: var(--bg-card); border: 1px solid var(--border-blue); border-radius: 10px; padding: 6px; max-width: 700px; margin-left: auto; margin-right: auto; }
+.tab-btn { flex: 1; padding: 12px 20px; border-radius: 7px; border: none; background: transparent; color: var(--text-secondary); font-weight: 600; cursor: pointer; transition: all 0.25s; }
+.tab-btn.active { background: linear-gradient(135deg, var(--blue-vivid), var(--purple-core)); color: #fff; }
+
+.install-steps .code-block { background: #030810; border: 1px solid var(--border-blue); border-radius: 8px; padding: 14px 18px; font-family: 'Share Tech Mono', monospace; font-size: 13px; color: #7dffb3; position: relative; margin-top: 8px; }
+.copy-btn { position: absolute; top: 8px; right: 8px; background: rgba(26,140,255,0.1); border: 1px solid var(--border-blue); border-radius: 4px; padding: 4px 10px; font-size: 11px; cursor: pointer; }
+.social-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 900px; margin: 0 auto; }
+.social-card { display: flex; flex-direction: column; align-items: center; gap: 14px; background: var(--bg-card); border: 1px solid var(--border-blue); border-radius: 14px; padding: 32px 24px; text-decoration: none; transition: all 0.3s; }
+.social-card i { font-size: 38px; }
+.social-name { font-family: 'Orbitron', monospace; font-size: 14px; font-weight: 700; color: var(--text-primary); }
+.social-handle { font-family: 'Share Tech Mono', monospace; font-size: 12px; color: var(--text-muted); }
+footer { background: var(--bg-surface); border-top: 1px solid var(--border-blue); padding: 60px 40px 40px; }
+.footer-inner { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 50px; max-width: 1200px; margin: 0 auto 50px; }
+.footer-bottom { text-align: center; border-top: 1px solid var(--border-blue); padding-top: 30px; display: flex; justify-content: space-between; max-width: 1200px; margin: 0 auto; }
+[data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+[data-reveal].revealed { opacity: 1; transform: translateY(0); }
+.social-icon-wrap { width: 64px; height: 64px; border-radius: 16px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.1); }
+@media (max-width: 900px) { .overview-grid, .install-grid, .footer-inner { grid-template-columns: 1fr; } .social-grid { grid-template-columns: 1fr 1fr; } .nav-links { display: none; } }
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<nav>
+  <a href="#" class="nav-brand">
+    <div class="nav-logo"><i class="fas fa-crown"></i></div>
+    <span class="nav-title">KING<span>PHISHER</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#commands">Commands</a></li>
+    <li><a href="#install">Install</a></li>
+    <li><a href="#config">Config</a></li>
+    <li><a href="#architecture">Architecture</a></li>
+    <li><a href="#community">Community</a></li>
+  </ul>
+  <div class="nav-social">
+    <a href="https://discord.gg/kingphisher" target="_blank"><i class="fab fa-discord"></i></a>
+    <a href="https://github.com/Iankulani/king_phisher" target="_blank"><i class="fab fa-github"></i></a>
+    <a href="https://t.me/kingphisher" target="_blank"><i class="fab fa-telegram"></i></a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge"><span>OPEN SOURCE SECURITY FRAMEWORK</span></div>
+  <h1 class="hero-title"><span class="line1">ADVANCED PHISHING</span><span class="line2">KING PHISHER</span></h1>
+  <p class="hero-sub">Enterprise-grade phishing campaign simulation with multi-channel command execution via Telegram, Slack, iMessage &amp; Web</p>
+  <p class="hero-version">v3 · STABLE RELEASE · GPLv3</p>
+  <div class="hero-buttons">
+    <a href="#install" class="btn btn-primary"><i class="fas fa-server"></i> Quick Start</a>
+    <a href="#commands" class="btn btn-outline"><i class="fas fa-terminal"></i> Commands</a>
+    <a href="https://github.com/Iankulani/king_phisher" class="btn btn-yellow" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+  </div>
+  <div class="channel-strip">
+    <div class="channel-card"><i class="fab fa-telegram-plane"></i> Telegram</div>
+    <div class="channel-card"><i class="fab fa-slack"></i> Slack</div>
+    <div class="channel-card"><i class="fab fa-apple"></i> iMessage</div>
+    <div class="channel-card"><i class="fas fa-globe"></i> Web UI</div>
+    <div class="channel-card"><i class="fas fa-plug"></i> REST API</div>
+  </div>
+</section>
+
+<section class="overview" id="overview"><div class="container">
+  <div class="section-header"><span class="section-label">// OVERVIEW</span><h2 class="section-title">What is <span class="blue">King Phisher</span>?</h2></div>
+  <div class="overview-grid">
+    <div class="overview-text"><h3>Mission-Ready Phishing Framework</h3><p>King Phisher is a <strong>professional-grade phishing campaign toolkit</strong> for authorized security assessments. Multi-channel command interface via <strong>Telegram, Slack, iMessage, Web UI</strong> from one backend.</p><ul class="feature-list"><li>Real-time campaign monitoring across all channels</li><li>Custom landing pages & Jinja2 templating</li><li>Two-factor bypass simulation, SPF/DKIM aware</li><li>Full REST API + WebSocket events</li></ul></div>
+    <div class="terminal-box"><div class="terminal-header"><div class="term-dot red"></div><div class="term-dot yellow"></div><div class="term-dot green"></div><span class="term-title">king-phisher — active session</span></div><div class="terminal-body"><div class="term-line"><span class="term-prompt">root@kali:~#</span><span class="term-cmd"> king-phisher --version</span></div><div class="term-output">King Phisher v2.1.4 [GPLv3]</div><div class="term-line"><span class="term-prompt">KP[main]$</span><span class="term-cmd"> campaign list</span></div><div class="term-output">001  Q4-Pentest        ACTIVE    247</div></div></div>
+  </div>
+</div></section>
+
+<section class="commands" id="commands"><div class="container">
+  <div class="section-header"><span class="section-label">// COMMAND REFERENCE</span><h2 class="section-title">Fire Commands via <span class="accent">Any Channel</span></h2></div>
+  <div class="channel-tabs"><button class="tab-btn active" onclick="switchTab('telegram')"><i class="fab fa-telegram"></i> Telegram</button><button class="tab-btn" onclick="switchTab('slack')"><i class="fab fa-slack"></i> Slack</button><button class="tab-btn" onclick="switchTab('imessage')"><i class="fab fa-apple"></i> iMessage</button><button class="tab-btn" onclick="switchTab('web')"><i class="fas fa-cloud"></i> Web API</button></div>
+  <div class="cmd-panel active" id="panel-telegram"><div class="cmd-card"><div class="cmd-name">/kp_status</div><div class="cmd-desc">Server status & campaign overview</div><div class="cmd-syntax">/kp_status</div></div><div class="cmd-card"><div class="cmd-name">/campaign_list</div><div class="cmd-desc">Lists all campaigns</div><div class="cmd-syntax">/campaign_list</div></div><div class="cmd-card"><div class="cmd-name">/captures &lt;id&gt;</div><div class="cmd-desc">View recent credentials</div><div class="cmd-syntax">/captures 001</div></div></div>
+  <div class="cmd-panel" id="panel-slack"><div class="cmd-card"><div class="cmd-name">@kingphisher status</div><div class="cmd-desc">Server health</div><div class="cmd-syntax">@kingphisher status</div></div><div class="cmd-card"><div class="cmd-name">@kingphisher stats &lt;id&gt;</div><div class="cmd-desc">Campaign stats (rich block)</div><div class="cmd-syntax">@kingphisher stats 001</div></div></div>
+  <div class="cmd-panel" id="panel-imessage"><div class="cmd-card"><div class="cmd-name">!kp status</div><div class="cmd-desc">Quick status</div><div class="cmd-syntax">!kp status</div></div><div class="cmd-card"><div class="cmd-name">!kp fire &lt;id&gt;</div><div class="cmd-desc">Launch emails</div><div class="cmd-syntax">!kp fire 001</div></div></div>
+  <div class="cmd-panel" id="panel-web"><div class="cmd-card"><div class="cmd-name">GET /api/v1/status</div><div class="cmd-desc">Health endpoint</div><div class="cmd-syntax">curl -H "X-Auth-Token: token" https://kp.host/api/v1/status</div></div><div class="cmd-card"><div class="cmd-name">GET /api/v1/campaigns</div><div class="cmd-desc">List campaigns JSON</div><div class="cmd-syntax">GET /api/v1/campaigns</div></div></div>
+</div></section>
+
+<!-- INSTALLATION with GitHub + Python steps -->
+<section class="installation" id="install"><div class="container">
+  <div class="section-header"><span class="section-label">// INSTALLATION</span><h2 class="section-title">Get Up and <span class="purple">Running</span></h2><p class="section-desc">Deploy King Phisher via GitHub, Python virtual environment & dependencies.</p></div>
+  <div class="install-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:40px;">
+    <div class="install-steps">
+      <div class="step"><div class="step-num">01</div><div class="step-content"><h4>Clone from GitHub</h4><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">COPY</button>git clone https://github.com/Iankulani/king_phisher.git<br>cd king_phisher</div></div></div>
+      <div class="step"><div class="step-num">02</div><div class="step-content"><h4>Set up Python Virtual Environment</h4><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">COPY</button>python3 -m venv venv<br>source venv/bin/activate</div></div></div>
+      <div class="step"><div class="step-num">03</div><div class="step-content"><h4>Install Dependencies</h4><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">COPY</button>pip install -r requirements.txt<br>pip install psycopg2-binary flask-socketio</div></div></div>
+      <div class="step"><div class="step-num">04</div><div class="step-content"><h4>Initialize Database & Run</h4><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">COPY</button>./king-phisher-server --config server.yml<br><span class="c-comment"># Web UI at http://localhost:8080</span></div></div></div>
+      <div class="step"><div class="step-num">05</div><div class="step-content"><h4>Enable Channels (Telegram/Slack)</h4><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">COPY</button>nano /etc/king_phisher/server.yml<br>sudo kp-server start --channels all</div></div></div>
+    </div>
+    <div class="terminal-box"><div class="terminal-header"><div class="term-dot red"></div><div class="term-dot yellow"></div><div class="term-dot green"></div><span class="term-title">Full Python Install (Debian/Kali)</span></div><div class="terminal-body"><div class="term-line"><span class="term-prompt">$</span><span class="term-cmd"> sudo apt update && sudo apt install python3-pip postgresql</span></div><div class="term-line"><span class="term-prompt">$</span><span class="term-cmd"> git clone https://github.com/Iankulani/king_phisher.git</span></div><div class="term-line"><span class="term-prompt">$</span><span class="term-cmd"> cd king-phisher &amp;&amp; python3 -m venv kpenv</span></div><div class="term-line"><span class="term-prompt">$</span><span class="term-cmd"> source kpenv/bin/activate &amp;&amp; pip install -r requirements.txt</span></div><div class="term-output term-yellow">✓ King Phisher installed. Run with: ./kp-server</div></div></div>
+  </div>
+</div></section>
+
+<!-- ARCHITECTURE with logo placeholder -->
+<section class="architecture" id="architecture"><div class="container">
+  <div class="section-header"><span class="section-label">// ARCHITECTURE</span><h2 class="section-title">System <span class="accent">Architecture</span></h2></div>
+  <div class="arch-diagram" style="text-align:center; background:var(--bg-card); border-radius:20px; padding:30px;"><i class="fas fa-crown" style="font-size:48px; color:var(--yellow-accent); margin-bottom:20px;"></i><div style="display:flex; justify-content:center; gap:30px; flex-wrap:wrap;"><div class="arch-node"><i class="fab fa-telegram"></i><div>Telegram</div></div><div class="arch-node"><i class="fab fa-slack"></i><div>Slack</div></div><div class="arch-node"><i class="fab fa-apple"></i><div>iMessage</div></div><div class="arch-node"><i class="fas fa-globe"></i><div>Web UI</div></div></div><div style="margin:20px 0;"><i class="fas fa-arrow-down"></i></div><div class="arch-node core" style="background:linear-gradient(135deg, #1a8cff20, #8b2be220);"><i class="fas fa-dragon"></i> KING PHISHER CORE (Command Router)</div><div style="margin:20px 0;"><div style="display:flex; gap:20px; justify-content:center;"><div class="arch-node"><i class="fas fa-envelope"></i> SMTP Engine</div><div class="arch-node"><i class="fas fa-chart-line"></i> Analytics</div><div class="arch-node"><i class="fas fa-database"></i> PostgreSQL</div></div></div></div>
+</div></section>
+
+<!-- CONFIGURATION + EMAIL ADDRESS -->
+<section class="config" id="config"><div class="container">
+  <div class="section-header"><span class="section-label">// CONFIGURATION</span><h2 class="section-title">Channel <span class="blue">Setup Guides</span></h2></div>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:30px; margin-bottom:40px;">
+    <div><h3><i class="fab fa-telegram"></i> Telegram Bot</h3><p>1. Talk to @BotFather → /newbot → get token.<br>2. Add token to <code>server.yml</code> under <code>channels.telegram.bot_token</code>.<br>3. Whitelist your user ID in <code>allowed_users</code>.<br>4. Restart server: <code>sudo kp-server restart</code>.</p></div>
+    <div><h3><i class="fab fa-slack"></i> Slack App</h3><p>Create Slack App → enable Socket Mode → Bot Token Scopes: chat:write, app_mentions:read → install to workspace → copy tokens into config.</p></div>
+    <div><h3><i class="fab fa-apple"></i> iMessage Bridge</h3><p>macOS required. <code>brew install kp-imessage-bridge</code> → add Apple ID to config → start bridge.</p></div>
+    <div><h3><i class="fas fa-key"></i> Web API</h3><p>Generate token: <code>kp-admin token create --name mytoken</code> → use header X-Auth-Token.</p></div>
+  </div>
+  <div style="background: rgba(26,140,255,0.05); border:1px solid var(--border-blue); border-radius:16px; padding:24px; text-align:center;">
+    <i class="fas fa-envelope" style="font-size:28px; color:var(--blue-light);"></i>
+    <h3 style="margin-top:12px;">Official Support & Contact</h3>
+    <p style="font-family:'Share Tech Mono';"><i class="fas fa-inbox"></i> Email:accuratecyberdefense@tutamail.com</strong> | <i class="fas fa-shield-alt"></i> PGP fingerprint: 3F2A 8C9D 1B5E 7F0A</p>
+    <p style="color:var(--text-muted);">For security disclosures & enterprise support.</p>
+  </div>
+</div></section>
+
+<!-- COMMUNITY (real icons) -->
+<section class="social-section" id="community"><div class="container">
+  <div class="section-header"><span class="section-label">// COMMUNITY</span><h2 class="section-title">Find Us <span class="accent">Online</span></h2></div>
+  <div class="social-grid">
+    <a href="https://discord.gg/kingphisher" class="social-card"><div class="social-icon-wrap"><i class="fab fa-discord fa-3x" style="color:#5865F2;"></i></div><div class="social-name">Discord</div><div class="social-handle">/kingphisher</div></a>
+    <a href="https://github.com/Iankulani/king_phisher" class="social-card"><div class="social-icon-wrap"><i class="fab fa-github fa-3x"></i></div><div class="social-name">GitHub</div><div class="social-handle">securestate/king-phisher</div></a>
+    <a href="https://t.me/kingphisher" class="social-card"><div class="social-icon-wrap"><i class="fab fa-telegram fa-3x" style="color:#0088cc;"></i></div><div class="social-name">Telegram</div><div class="social-handle">@kingphisher</div></a>
+    <a href="https://gitlab.com/securestate/king-phisher" class="social-card"><div class="social-icon-wrap"><i class="fab fa-gitlab fa-3x" style="color:#FC6D26;"></i></div><div class="social-name">GitLab</div><div class="social-handle">securestate/king-phisher</div></a>
+    <a href="https://infosec.exchange/@kingphisher" class="social-card"><div class="social-icon-wrap"><i class="fab fa-mastodon fa-3x" style="color:#6364FF;"></i></div><div class="social-name">Mastodon</div><div class="social-handle">@kingphisher</div></a>
+    <a href="https://x.com/kingphisher_sec" class="social-card"><div class="social-icon-wrap"><i class="fab fa-twitter fa-3x"></i></div><div class="social-name">X (Twitter)</div><div class="social-handle">@kingphisher_sec</div></a>
+  </div>
+</div></section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand"><h3>KING<span>PHISHER</span></h3><p>Professional phishing simulation framework. Authorized use only.</p><div style="display:flex; gap:12px;"><i class="fab fa-github"></i> <i class="fab fa-discord"></i> <i class="fab fa-telegram"></i> <i class="fas fa-envelope"></i></div></div>
+    <div class="footer-col"><h4>Docs</h4><ul><li><a href="#install">Installation (Python)</a></li><li><a href="#commands">Command API</a></li><li><a href="#config">Channel Config</a></li></ul></div>
+    <div class="footer-col"><h4>Channels</h4><ul><li>Telegram Bot</li><li>Slack App</li><li>iMessage Bridge</li></ul></div>
+    <div class="footer-col"><h4>Legal</h4><ul><li>GPLv3 License</li><li>Responsible Disclosure</li><li>Email:accuratecyberdefense@tutamail.com</li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2063 King Phisher Project · Ethical Red Teaming Only</p><p class="warning"><i class="fas fa-exclamation-triangle"></i> FOR AUTHORIZED SECURITY TESTING ONLY</p></div>
+</footer>
+
+<script>
+function switchTab(id) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.cmd-panel').forEach(p => p.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('panel-' + id).classList.add('active');
+}
+function copyCode(btn) {
+  const code = btn.parentElement.innerText.replace('COPY', '').trim();
+  navigator.clipboard.writeText(code);
+  btn.textContent = '✓ Copied';
+  setTimeout(() => btn.textContent = 'COPY', 2000);
+}
+const observer = new IntersectionObserver((entries) => { entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('revealed'); }); }, { threshold: 0.1 });
+document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
+document.querySelectorAll('.hero > *').forEach((el,i) => { el.style.opacity = '0'; setTimeout(() => el.style.opacity = '1', 200 + i*100); });
+</script>
+</body>
+</html>
